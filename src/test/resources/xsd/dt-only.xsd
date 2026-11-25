@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:complexType name="DT_SIMPLE">
+    <xsd:sequence>
+      <xsd:element name="A" type="xsd:string"/>
+      <xsd:element name="B" type="xsd:string" maxOccurs="unbounded"/>
+      <xsd:element name="C" type="xsd:decimal" minOccurs="0" maxOccurs="5"/>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

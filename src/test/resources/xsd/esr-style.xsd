@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:p1="urn:inspien:test" targetNamespace="urn:inspien:test">
+  <xsd:element name="MT_ORDER" type="p1:DT_ORDER"/>
+  <xsd:complexType name="DT_ORDER">
+    <xsd:annotation>
+      <xsd:appinfo source="http://sap.com/xi/VersionID">3f2a9c1e</xsd:appinfo>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="HEADER" type="p1:DT_HEADER" minOccurs="0"/>
+      <xsd:element name="ITEM" minOccurs="0" maxOccurs="unbounded">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="MATNR" type="xsd:string">
+              <xsd:annotation>
+                <xsd:appinfo source="http://sap.com/xi/TextID">abc</xsd:appinfo>
+                <xsd:documentation>자재번호</xsd:documentation>
+              </xsd:annotation>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="DT_HEADER">
+    <xsd:sequence>
+      <xsd:element name="DOC_NO" type="xsd:string" minOccurs="0"/>
+      <xsd:element name="DOC_DATE" type="xsd:string" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

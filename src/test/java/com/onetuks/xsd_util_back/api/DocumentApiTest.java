@@ -103,4 +103,19 @@ class DocumentApiTest extends ApiTestSupport {
     mvc.perform(delete("/api/documents/" + id)).andExpect(status().isNoContent());
     mvc.perform(get("/api/documents/" + id)).andExpect(status().isNotFound());
   }
+
+  @Test
+  void 두_버전을_비교한다() throws Exception {
+    long id = create();
+    mvc.perform(put("/api/documents/" + id).contentType(MediaType.APPLICATION_JSON)
+            .content(doc("ORDER_IF", "QTY", lockVersion(id))))
+        .andExpect(status().isOk());
+
+    mvc.perform(get("/api/documents/" + id + "/diff").param("from", "1").param("to", "2"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.summary").value("이름 변경 1"))
+        .andExpect(jsonPath("$.changes[0].type").value("RENAMED"))
+        .andExpect(jsonPath("$.changes[0].path").value("HEADER/QTY"))
+        .andExpect(jsonPath("$.changes[0].before").value("MATNR"));
+  }
 }

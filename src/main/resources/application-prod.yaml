@@ -1,0 +1,21 @@
+# 배포용 설정 (SPRING_PROFILES_ACTIVE=prod). application.yaml 위에 덮어씁니다.
+server:
+  port: 38080
+  # cloudflared → nginx → 백엔드로 들어오므로 X-Forwarded-* 헤더를 신뢰
+  forward-headers-strategy: native
+  shutdown: graceful
+
+spring:
+  datasource:
+    # 컨테이너의 /data (docker volume) 에 저장
+    url: jdbc:h2:file:/data/xsd-util
+  h2:
+    console:
+      # 외부에 노출되므로 운영에서는 끕니다
+      enabled: false
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+logging:
+  level:
+    org.hibernate.SQL: warn

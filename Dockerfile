@@ -28,7 +28,7 @@ COPY --from=build --chown=app:app /workspace/app.jar /app/app.jar
 USER app
 ENV SPRING_PROFILES_ACTIVE=prod \
     JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -Duser.timezone=Asia/Seoul"
-EXPOSE 8080
+EXPOSE 38080
 VOLUME ["/data"]
 
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
